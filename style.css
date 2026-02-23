@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --underweight: #3b82f6;
+  --normal: #10b981;
+  --overweight: #f59e0b;
+  --obese: #ef4444;
+
+  --primary: #6366f1;
+  --bg-dark: #0f172a;
+  --glass: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+/* ===== Container (Glass Card) ===== */
+.container {
+  width: min(500px, 100%);
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: grid;
+  gap: 1.5rem;
+  transition: 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Title ===== */
+h1 {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== Calculator Layout ===== */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calculator div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calculator label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.calculator input {
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.calculator input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* ===== Buttons ===== */
+.calculator div:last-child {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.calculator button {
+  flex: 1;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.calculator button[type="reset"] {
+  background: #334155;
+}
+
+.calculator button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Output ===== */
+.output {
+  text-align: center;
+}
+
+.output #bmi {
+  font-size: 3.5rem;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.output #desc strong {
+  text-transform: uppercase;
+}
+
+/* ===== BMI Scale ===== */
+.bmi-scale {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bmi-scale div {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 4px solid var(--color);
+}
+
+.bmi-scale h4 {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.bmi-scale p {
+  font-size: 0.8rem;
+}
+
+.underweight {
+  color: var(--underweight);
+}
+
+.healthy {
+  color: var(--normal);
+}
+
+.overweight {
+  color: var(--overweight);
+}
+
+.obese {
+  color: var(--obese);
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .bmi-scale {
+    flex-direction: column;
+  }
+
+  .bmi-scale div {
+    border-bottom: none;
+    border-left: 4px solid var(--color);
+    text-align: left;
+  }
+}
